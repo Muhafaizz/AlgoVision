@@ -17,3 +17,10 @@ jobs:
           node-version: 22
       - name: Check algorithms
         run: node --test tests/algorithms.test.js
+      - name: Install browser test driver only
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Edge offline playback and memory
+        run: node tests/browser.cjs msedge
+      - name: Chrome offline playback and memory
+        if: success() || failure()
+        run: node tests/browser.cjs chrome

@@ -1,0 +1,13 @@
+{
+  "name": "algovision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Step through 11 algorithms, compare their decisions on identical inputs and test your intuition. An offline visualizer in Indonesian with zero runtime dependencies.",
+  "scripts": {
+    "test": "node --test tests/algorithms.test.js",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

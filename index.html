@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AlgoVision · Visualisasi Algoritma</title>
+    <meta
+      name="description"
+      content="Explore 11 algorithms step by step, compare them on the same input and test your intuition. Runs offline, with no install or runtime dependencies."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23008368'/%3E%3Cpath stroke='white' stroke-width='4' d='M8 23V13M16 23V6M24 23V10'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <button
+          id="menu"
+          data-icon="menu"
+          aria-label="Daftar algoritma"
+        ></button
+        ><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#00886d" />
+          <path
+            stroke="white"
+            stroke-width="4.1"
+            stroke-linecap="round"
+            d="M10 25V15M18 25V9M26 25V13"
+          /></svg
+        >AlgoVision
+      </div>
+      <nav>
+        <button data-mode="viz" data-icon="chart">Visualisasi</button>
+        <button data-mode="compare" data-icon="split">Bandingkan</button>
+        <button data-mode="quiz" data-icon="cap">Latihan</button>
+      </nav>
+      <div class="tools">
+        <button
+          data-icon="keys"
+          id="keys"
+          title="Pintasan keyboard"
+          aria-label="Pintasan keyboard"
+        ></button
+        ><button
+          data-icon="moon"
+          id="theme"
+          title="Tema gelap"
+          aria-label="Ubah tema"
+        ></button>
+      </div>
+    </header>
+    <div id="shade" hidden></div>
+    <aside>
+      <div id="list"></div>
+      <button data-icon="help" id="help">Panduan singkat</button>
+    </aside>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="title">
+            <h1 id="name"></h1>
+            <span id="tag"></span>
+          </div>
+          <p id="desc"></p>
+        </div>
+        <div class="actions">
+          <button id="random" data-icon="shuffle">Acak data</button
+          ><button id="edit" data-icon="edit">Ubah data</button>
+        </div>
+      </div>
+      <section id="lab">
+        <div class="left">
+          <div id="boards"></div>
+          <article id="controls">
+            <div class="progress">
+              <span id="count"></span
+              ><input
+                aria-label="Posisi langkah"
+                type="range"
+                min="0"
+                id="seek"
+                value="0"
+              /><span id="percent"></span>
+            </div>
+            <div class="transport">
+              <button
+                data-icon="reset"
+                id="reset"
+                title="Ulang dari awal (R)"
+                aria-label="Ulang dari awal"
+              ></button>
+              <div>
+                <button
+                  id="prev"
+                  data-icon="prev"
+                  title="Sebelumnya (←)"
+                  aria-label="Langkah sebelumnya"
+                ></button
+                ><button id="play" aria-label="Putar"></button
+                ><button
+                  id="next"
+                  data-icon="next"
+                  title="Berikutnya (→)"
+                  aria-label="Langkah berikutnya"
+                ></button>
+              </div>
+              <label class="speed"
+                ><span data-icon="speed"></span
+                ><select aria-label="Kecepatan" id="speed">
+                  <option value=".25">0.25×</option>
+                  <option value=".5">0.5×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="4">4×</option>
+                  <option value="8">8×</option>
+                </select></label
+              >
+            </div>
+          </article>
+        </div>
+        <div class="right">
+          <article class="pseudo">
+            <div class="cardtitle">
+              <span data-icon="code">Pseudocode</span
+              ><button
+                id="copy"
+                data-icon="copy"
+                aria-label="Salin pseudocode"
+                title="Salin pseudocode"
+              ></button>
+            </div>
+            <pre id="code"></pre>
+          </article>
+          <article class="stats">
+            <div class="cardtitle">
+              <span data-icon="pulse">Statistik</span>
+            </div>
+            <div id="stats"></div>
+          </article>
+        </div>
+      </section>
+      <section id="quiz" hidden></section>
+    </main>
+    <div id="modal" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <div class="cardtitle">
+          <h2 id="dialogTitle"></h2>
+          <button id="close" data-icon="close" aria-label="Tutup"></button>
+        </div>
+        <div id="body"></div>
+      </section>
+    </div>
+    <div role="status" id="toast" hidden></div>
+    <script src="algorithms.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
