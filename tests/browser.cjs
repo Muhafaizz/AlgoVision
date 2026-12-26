@@ -75,7 +75,7 @@ const channel = process.argv[2] || "msedge";
       process.platform,
       require("os").release(),
     );
-    await page.goto(pathToFileURL(path.resolve("index.html")).href);
+    await page.goto(pathToFileURL(path.resolve(process.argv[3] || "index.html")).href);
     await page.waitForSelector(".bar");
     await memory("initial");
     await page.keyboard.press("ArrowRight");

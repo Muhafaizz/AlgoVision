@@ -24,3 +24,8 @@ jobs:
       - name: Chrome offline playback and memory
         if: success() || failure()
         run: node tests/browser.cjs chrome
+      - name: Build and check single-file edition
+        run: |
+          node portable.cjs
+          node tests/browser.cjs msedge AlgoVision.html
+          node tests/browser.cjs chrome AlgoVision.html
